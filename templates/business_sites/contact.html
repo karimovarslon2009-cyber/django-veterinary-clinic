@@ -1,0 +1,22 @@
+{% extends "business_sites/base.html" %}
+{% block title %}{{ site.labels.cta }} | {{ site.title }}{% endblock %}
+{% block page %}page page-contact{% endblock %}
+{% block content %}
+<section class="page-head"><div class="wrap"><h1>{{ site.labels.contact }}</h1><p>{{ site.labels.contact_text }}</p></div></section>
+<div class="wrap contact">
+  <form class="form" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+    {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% if form.errors %}<p class="notice notice-bad" role="alert">Murojaat yuborilmadi. Belgilangan maydonlarni tuzatib, qayta yuboring.</p>{% endif %}
+    <fieldset><legend>{{ site.labels.details }}</legend><div class="fields">{% for field in form.detail_fields %}{% include "business_sites/_field.html" %}{% endfor %}</div></fieldset>
+    <datalist id="topic-list">{% for item in site.items_list %}<option value="{{ item.name }}"></option>{% endfor %}</datalist>
+    <fieldset><legend>Siz bilan qanday bog‘lanamiz?</legend><div class="fields">{% for field in form.person_fields %}{% include "business_sites/_field.html" %}{% endfor %}</div></fieldset>
+    {% if site.payments %}<fieldset><legend>{{ form.payment_method.label }}</legend>
+      <div class="radios">{% for radio in form.payment_method %}<label>{{ radio.tag }} <span>{{ radio.choice_label }}</span></label>{% endfor %}</div>{% if form.payment_method.errors %}<small class="field-error">{{ form.payment_method.errors|striptags }}</small>{% endif %}
+      <div class="card-pay" data-card-pay><p>{% if site.payment_instructions %}{{ site.payment_instructions|linebreaksbr }}{% else %}Karta raqamini <a href="tel:{{ site.phone_link }}">{{ site.phone }}</a> orqali so‘rang, o‘tkazmadan keyin chekni shu yerga yuklang.{% endif %}</p>{% include "business_sites/_field.html" with field=form.payment_proof %}</div>
+    </fieldset>{% endif %}
+    <div class="trap" aria-hidden="true"><label for="{{ form.website.id_for_label }}">Bu maydonni to‘ldirmang</label>{{ form.website }}</div>
+    <button class="btn" type="submit">{{ site.labels.submit }}</button>
+  </form>
+  <aside class="info"><h2>Aloqa</h2><dl><div><dt>Telefon</dt><dd><a href="tel:{{ site.phone_link }}">{{ site.phone }}</a></dd></div><div><dt>Manzil</dt><dd>{{ site.address }}</dd></div>{% if site.hours %}<div><dt>Ish vaqti</dt><dd>{{ site.hours }}</dd></div>{% endif %}{% if site.telegram %}<div><dt>Telegram</dt><dd><a href="{{ site.telegram }}" rel="noopener">Yozish</a></dd></div>{% endif %}</dl>{% if site.labels.note %}<p class="info-note">{{ site.labels.note }}</p>{% endif %}</aside>
+</div>
+{% endblock %}

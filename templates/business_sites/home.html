@@ -1,0 +1,49 @@
+{% extends "business_sites/base.html" %}
+{% load static %}
+{% block title %}{{ site.title }}: {{ site.hero }}{% endblock %}
+{% block content %}
+<section class="hero wrap">
+  <h1>{{ site.hero }}</h1>
+  <p class="lead">{{ site.description }}</p>
+</section>
+<section class="wrap triage" aria-label="Alomatlar bo‘yicha saralash">
+  <div class="lane red">
+    <h2>Darhol keling</h2>
+    <p>Kutmang: yo‘lga chiqing va oldindan qo‘ng‘iroq qiling.</p>
+    <ul>
+      <li>Nafas qisilishi, ko‘kargan til</li>
+      <li>Kuchli qon ketish yoki jarohat</li>
+      <li>Zahar yoki dori yutib yuborgan</li>
+      <li>Tutqanoq, hushini yo‘qotish</li>
+    </ul>
+    <a class="btn" href="tel:{{ site.phone_link }}">{{ site.phone }}</a>
+  </div>
+  <div class="lane amber">
+    <h2>Bugun yoki ertaga</h2>
+    <p>Alomatni bosing, forma tayyor ochiladi.</p>
+    <ul>
+      <li><a href="{% url 'contact' %}?urgency=Bugun%2Fertaga&amp;symptoms=Ovqat+yemayapti">Bir kundan ortiq ovqat yemayapti</a></li>
+      <li><a href="{% url 'contact' %}?urgency=Bugun%2Fertaga&amp;symptoms=Qayt+qilyapti">Qayta-qayta qayt qilyapti</a></li>
+      <li><a href="{% url 'contact' %}?urgency=Bugun%2Fertaga&amp;symptoms=Oqsoqlanyapti">Oqsoqlanyapti</a></li>
+      <li><a href="{% url 'contact' %}?urgency=Bugun%2Fertaga&amp;symptoms=Ich+ketishi">Ich ketishi</a></li>
+    </ul>
+  </div>
+  <div class="lane green">
+    <h2>Rejali qabul</h2>
+    <p>Qulay kunga yoziling.</p>
+    <ul>
+      <li><a href="{% url 'contact' %}?urgency=Rejali+ko%E2%80%98rik&amp;symptoms=Emlash">Emlash vaqti keldi</a></li>
+      <li><a href="{% url 'contact' %}?urgency=Rejali+ko%E2%80%98rik&amp;symptoms=Qichishish">Qichishish, jun to‘kilishi</a></li>
+      <li><a href="{% url 'contact' %}?urgency=Rejali+ko%E2%80%98rik&amp;symptoms=Sterilizatsiya">Sterilizatsiya haqida maslahat</a></li>
+      <li><a href="{% url 'contact' %}?urgency=Rejali+ko%E2%80%98rik&amp;symptoms=Yillik+ko%E2%80%98rik">Yillik ko‘rik</a></li>
+    </ul>
+  </div>
+</section>
+<p class="wrap disclaimer">Bu ro‘yxat shifokor ko‘rigining o‘rnini bosmaydi. Hayvoningiz holatidan xavotirda bo‘lsangiz, qo‘ng‘iroq qiling.</p>
+<section class="wrap block">
+  <div class="block-head"><h2>Xizmatlar va narxlar</h2><p>Narxlar taxminiy.</p></div>
+  <div class="groups">{% include "business_sites/_items.html" %}</div>
+</section>
+{% include "business_sites/_faq.html" %}
+{% include "business_sites/_visit.html" %}
+{% endblock %}

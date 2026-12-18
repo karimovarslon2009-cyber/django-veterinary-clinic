@@ -1,0 +1,48 @@
+{% load static %}<!doctype html>
+<html lang="uz" style="--accent:{{ site.color }};--on-accent:{{ site.on_color }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.title }}{% endblock %}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="theme-color" content="{{ site.color }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ site.title }}: {{ site.hero }}">
+  <meta property="og:description" content="{{ site.description }}">
+  {% if site.cover_image_url %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ site.cover_image_url }}">{% endif %}
+  <link rel="icon" href="{% static 'business_sites/images/mark.svg' %}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{{ site.fonts }}&amp;display=swap">
+  <link rel="stylesheet" href="{% static 'business_sites/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'business_sites/css/site.css' %}">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="{% block page %}page page-home{% endblock %}">
+  <a class="skip" href="#main">Asosiy qismga o‘tish</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="{% url 'site_home' %}"><img class="brand-mark" src="{% if site.logo_image_url %}{{ site.logo_image_url }}{% else %}{% static 'business_sites/images/mark.svg' %}{% endif %}" alt="" width="38" height="38"><span>{{ site.title }}</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menyu</button>
+      <nav id="nav" class="nav" aria-label="Asosiy menyu">
+        {% url 'site_home' as home_url %}{% url 'catalog' as catalog_url %}{% url 'contact' as contact_url %}
+        <a href="{{ home_url }}"{% if request.path == home_url %} aria-current="page"{% endif %}>Bosh sahifa</a>
+        <a href="{{ catalog_url }}"{% if request.path == catalog_url %} aria-current="page"{% endif %}>{{ site.labels.catalog }}</a>
+        <a class="btn nav-cta" href="{{ contact_url }}"{% if request.path == contact_url %} aria-current="page"{% endif %}>{{ site.labels.cta }}</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-about"><strong class="foot-name">{{ site.title }}</strong><p>{{ site.description }}</p></div>
+      <div><p><a href="tel:{{ site.phone_link }}">{{ site.phone }}</a></p><p>{{ site.address }}</p>{% if site.hours %}<p>{{ site.hours }}</p>{% endif %}</div>
+      <div class="foot-links"><a href="{% url 'catalog' %}">{{ site.labels.catalog }}</a><a href="{% url 'contact' %}">{{ site.labels.cta }}</a>{% if site.telegram %}<a href="{{ site.telegram }}" rel="noopener">Telegram</a>{% endif %}{% if site.instagram %}<a href="{{ site.instagram }}" rel="noopener">Instagram</a>{% endif %}</div>
+    </div>
+  </footer>
+  <script src="{% static 'business_sites/js/core.js' %}" defer></script>
+  {% if site.has_script %}<script src="{% static 'business_sites/js/site.js' %}" defer></script>{% endif %}
+</body>
+</html>

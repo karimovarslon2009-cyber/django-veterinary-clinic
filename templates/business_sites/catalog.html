@@ -1,0 +1,15 @@
+{% extends "business_sites/base.html" %}
+{% block title %}{{ site.labels.catalog }} | {{ site.title }}{% endblock %}
+{% block page %}page page-catalog{% endblock %}
+{% block content %}
+<section class="page-head"><div class="wrap"><h1>{{ site.labels.catalog }}</h1><p>{{ site.labels.catalog_text }}</p></div></section>
+<section class="wrap catalog">
+  <h2 class="vh">Ro‘yxat</h2>
+  <div class="tools" data-tools hidden><label class="search"><span class="vh">Qidirish</span><input id="catalog-search" type="search" placeholder="{{ site.labels.search }}" autocomplete="off"></label>
+    {% if site.groups|length > 1 %}<div class="filters" role="group" aria-label="Bo‘limlar"><button type="button" data-filter="" aria-pressed="true">Hammasi</button>{% for group in site.groups %}{% if group.name %}<button type="button" data-filter="{{ group.name }}" aria-pressed="false">{{ group.name }}</button>{% endif %}{% endfor %}</div>{% endif %}
+    <p id="catalog-count" class="count" role="status"></p></div>
+  {% include "business_sites/_items.html" %}
+  <p id="empty-catalog" class="empty"{% if site.groups %} hidden{% endif %}>Hech narsa topilmadi. Boshqa so‘z bilan qidiring yoki <a href="{% url 'contact' %}">bizga yozing</a>.</p>
+</section>
+{% include "business_sites/_visit.html" %}
+{% endblock %}

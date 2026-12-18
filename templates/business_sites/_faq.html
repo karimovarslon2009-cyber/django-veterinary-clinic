@@ -1,0 +1,1 @@
+{% if site.faq %}<section class="faq wrap block"><h2>{{ site.labels.faq }}</h2><div class="faq-list">{% for row in site.faq %}<details><summary>{{ row.question }}</summary><p>{{ row.answer|linebreaksbr }}</p></details>{% endfor %}</div></section>{% endif %}

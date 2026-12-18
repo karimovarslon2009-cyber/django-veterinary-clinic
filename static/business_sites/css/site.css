@@ -1,0 +1,20 @@
+/* Veterinariya klinikasi: klinika saralash taxtasi: oq va och yashil-ko‘k fon, uch rangli yo‘lak (qizil, sariq, yashil), Bree Serif sarlavhalari va Lato matni. */
+.groups{display:flex;flex-wrap:wrap;gap:28px 20px;align-items:flex-start}.groups .group{flex:1 1 240px}.groups .group:has(.item+.item){flex-basis:500px}.groups .group+.group{margin-top:0}.groups .items{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+:root{--bg:#f1f7f6;--surface:#fff;--ink:#163330;--muted:#4f6764;--line:#d3e4e1;--radius:14px;--btn-radius:10px;--display:"Bree Serif",Georgia,serif;--body:"Lato",system-ui,sans-serif}
+h1,h2{font-weight:400}h1{font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1.08;max-width:20ch}
+.hero{padding-block:clamp(36px,6vw,72px) 28px;display:grid;gap:16px}
+.triage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lane{border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start;background:#fff;border-top:10px solid}
+.lane h2{font-size:1.5rem}.lane>p{color:var(--muted)}
+.lane ul{display:grid;gap:8px}.lane li{padding:10px 12px;border-radius:10px;background:var(--bg)}
+.lane li a{color:var(--ink);font-weight:700;text-decoration:none;display:block}.lane li a:hover{text-decoration:underline}
+.red{border-color:#d32f2f}.red li{background:#fdecec}.red .btn{background:#d32f2f;color:#fff;justify-self:start}
+.amber{border-color:#f2a900}.amber li{background:#fff6dc}
+.green{border-color:var(--accent)}.green li{background:#e0f2ef}
+.disclaimer{color:var(--muted);font-size:.92rem;margin-top:14px}
+.items{gap:14px}.group-title{font:400 1.3rem var(--display)}
+.item{background:var(--surface);border-radius:var(--radius);padding:20px;display:grid;gap:6px;align-content:start;border:1px solid var(--line)}
+.item-name{font:400 1.25rem var(--display)}.item-price{font-weight:700;font-size:1.15rem}.item-meta{color:var(--muted)}.item-link{color:var(--accent);font-weight:700}
+.visit{background:var(--accent);color:#fff}.visit dt{color:#bfe3dc}.visit a:not(.btn){color:#fff}.visit .btn{background:#fff;color:var(--ink)}.foot{background:var(--ink)}
+.form{background:#fff;border-radius:18px;padding:clamp(20px,3vw,34px)}
+@media(max-width:860px){.triage{grid-template-columns:minmax(0,1fr)}}

@@ -1,0 +1,10 @@
+{% for group in site.groups %}<div class="group" data-group="{{ group.name }}">{% if group.name %}<h3 class="group-title">{{ group.name }}</h3>{% endif %}
+<div class="items">{% for item in group.items_list %}
+  <article class="item" data-search="{{ item.name }} {{ item.description }} {{ item.section }}">
+    {% if item.image_url %}<img class="item-img" src="{{ item.image_url }}" alt="{{ item.name }}" loading="lazy">{% endif %}
+    <div class="item-main"><h4 class="item-name">{{ item.name }}</h4>{% if item.description %}<p class="item-desc">{{ item.description }}</p>{% endif %}</div>
+    {% if item.meta %}<span class="item-meta">{{ item.meta }}</span>{% endif %}
+    <strong class="item-price">{{ item.price|default:"Narxni so‘rang" }}</strong>
+    <a class="item-link" href="{% url 'contact' %}?topic={{ item.name|urlencode }}" aria-label="{{ site.labels.item }}: {{ item.name }}">{{ site.labels.item }}</a>
+  </article>{% endfor %}
+</div></div>{% endfor %}
