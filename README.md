@@ -1,5 +1,7 @@
 # Veterinariya klinikasi
 
+[![Testlar](https://github.com/karimovarslon2009-cyber/django-veterinary-clinic/actions/workflows/tests.yml/badge.svg)](https://github.com/karimovarslon2009-cyber/django-veterinary-clinic/actions/workflows/tests.yml)
+
 *It, mushuk va mayda hayvonlar shifoxonasi*
 
 Tayyor Django sayti: bosh sahifa, katalog, murojaat formasi va to‘liq admin panel. Barcha matn, narx, rasm va savol-javoblarni kod yozmasdan admin paneldan o‘zgartirish mumkin.

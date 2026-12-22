@@ -182,7 +182,7 @@ class BusinessSiteTests(TestCase):
 
         url = reverse("payment_proof", args=[inquiry.pk])
         self.assertIn(self.client.get(url).status_code, (302, 403))
-        staff = get_user_model().objects.create_superuser(username="reviewer", email="reviewer@example.com", password="Safe-test-password-987!")
+        staff = get_user_model().objects.create_superuser(username="reviewer", email="reviewer@example.com", password=None)
         self.client.force_login(staff)
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
@@ -200,7 +200,7 @@ class BusinessSiteTests(TestCase):
         self.assertEqual(statuses, [("cash", "pending"), ("later", "none")])
 
     def test_admin_pages_open(self):
-        staff = get_user_model().objects.create_superuser(username="boss", email="boss@example.com", password="Safe-test-password-987!")
+        staff = get_user_model().objects.create_superuser(username="boss", email="boss@example.com", password=None)
         self.client.force_login(staff)
         for model in ("businessprofile", "sitetext", "catalogitem", "faqitem", "inquiry"):
             self.assertEqual(self.client.get(reverse(f"admin:business_sites_{model}_changelist")).status_code, 200)
